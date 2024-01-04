@@ -13,49 +13,64 @@ In this Wiki, I roughly compare the performance of the following two approaches 
 - CPU: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (has 16 logical threads)
 - Memory: 32GB DDR4. However, I could only use 16GB since I used WSL2. On WSL2 we can only use 50% of the machine's memory.
 
-# Benchmark scripts (examples)
+# Benchmark script
 
-Below are the example scripts (for H2) I used for the rough benchmark of the two approaches.
+Below are the scripts that I used for the rough benchmark of the two approaches. I ran `run.sh` to get the benchmark results.
 
-- Conventional Approach
-```python3
-from time import time
-from openfermion import jordan_wigner
-from openfermionpyscf import generate_molecular_hamiltonian
-from qulacs.observable import create_observable_from_openfermion_text
+For the benchmarks I used H2, LiH, H2O and CH4.
+- `run.sh`
+```sh
+#!/bin/bash
 
-basis = "ccpvdz"  # basis set
-multiplicity = 1  # spin multiplicity
-geometry = [("H",(0,0,0)),("H", (0,0,0.45))]  # coordinates for atoms
-
-# `hamiltonian` is an instance of `InteractionOperator`
-hamiltonian = generate_molecular_hamiltonian(geometry, basis, multiplicity)
-
-start = time()
-observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
-finish = time()
-
-print(finish - start)
+python bench.py h2
+python bench.py lih
+python bench.py h2o
+python bench.py ch4
 ```
-
-- Appoach using the new function
+- `bench.py`
 ```python3
+from argparse import ArgumentParser
 from time import time
+
+from openfermion import geometry_from_file, jordan_wigner
 from openfermionpyscf import generate_molecular_hamiltonian
-from qulacs.observable import create_observable_from_of_interaction_op
+
+from qulacs.observable import (
+    create_observable_from_of_interaction_op,
+    create_observable_from_openfermion_text,
+)
+
+parser = ArgumentParser()
+parser.add_argument("molecular_name", type=str)
+args = parser.parse_args()
 
 basis = "ccpvdz"  # basis set
 multiplicity = 1  # spin multiplicity
-geometry = [("H",(0,0,0)),("H", (0,0,0.45))]  # coordinates for atoms
+
+molecular_name: str = args.molecular_name
+geometry = geometry_from_file(molecular_name + ".xyz")
 
 # `hamiltonian` is an instance of `InteractionOperator`
 hamiltonian = generate_molecular_hamiltonian(geometry, basis, multiplicity)
 
+# Measure time for the conventional approach
 start = time()
-observable = create_observable_from_of_interaction_op(hamiltonian)
+obs_before = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
 finish = time()
+time_before = finish - start
 
-print(finish - start)
+# Measure time for the fucntion
+start = time()
+obs_after = create_observable_from_of_interaction_op(hamiltonian)
+finish = time()
+time_after = finish - start
+
+
+print(
+    "| {} | {:d} | {:.4f} | {:.4f} |".format(
+        molecular_name.upper(), hamiltonian.n_qubits, time_before, time_after
+    )
+)
 ```
 
 # Results
