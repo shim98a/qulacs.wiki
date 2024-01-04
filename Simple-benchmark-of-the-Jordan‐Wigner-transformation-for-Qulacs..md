@@ -59,7 +59,7 @@ print(finish - start)
 ```
 
 # Results
-For all benchmarks I set
+In all benchmarks I set
 - `basis = "ccpvdz"`
 - `multiplicity = 1`
 
