@@ -9,9 +9,9 @@ In this Wiki, I roughly compare the performance of the following two approaches 
 # Environment
 - Ubuntu 22.04LTS on WSL2
 - Python 3.10.10 / OpenFermion 1.6.0 / openfermionpyscf 0.5
-  - (I developed the new function on the ) 
+  - (I developed the new function on Qulacs with the commit [8d7ea8f55ebb88c759894d140c772f38000feb80](https://github.com/qulacs/qulacs/commit/8d7ea8f55ebb88c759894d140c772f38000feb80))
 - CPU: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (has 16 logical threads)
-- Memory: 32GB DDR4. However, I could only use 16GB since 
+- Memory: 32GB DDR4. However, I could only use 16GB since I used WSL2. On WSL2 we can only use 50% of the machine's memory.
 
 # Benchmark scripts (examples)
 
