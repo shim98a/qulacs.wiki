@@ -64,7 +64,7 @@ In all benchmarks I set
 - `multiplicity = 1`
 
 The results are shown below
-| Molecule | n_qubits | time before (sec) [*1] | time after (sec) [*2]
+| Molecule | number of qubits | time before (sec) [*1] | time after (sec) [*2]
 | ----|---- | ----|---- |
 | H2 | 20 | 0.4865 | 0.0021 |
 | LiH | 38 | 9.0677 | 0.0784 |
