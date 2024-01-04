@@ -1,10 +1,10 @@
-In the [jordan-wigner branch](https://github.com/shim98a/qulacs/tree/jordan-wigner), I added a new function named `create_observable_from_of_interaction_op`. This function takes openfermion's `InteractionOperator` as its argument and returns qulacs's `Observable`. In that function, I implemented the Jordan-Wigner transformation. 
+In the [jordan-wigner branch](https://github.com/shim98a/qulacs/tree/jordan-wigner), I added a new function named `create_observable_from_openfermion_op`. This function takes openfermion's `InteractionOperator` as its argument and returns qulacs's `Observable`. In that function, I implemented the Jordan-Wigner transformation. 
 
 In this Wiki, I roughly compare the performance of the following two approaches to create `Observable` from an `InteractionOperator`:
 - (conventional approach) Creating `Observable` by
   - first making `openfermion.QubitOperator` (we use `openfermion.jordan_wigner` for that) and then
   - making `Observable` (we use the existing function `create_observable_from_openfermion_text` for that).
-- Directly creating `Observable` by using `create_observable_from_of_interaction_op`, which is the new function I implemented.
+- Directly creating `Observable` by using `create_observable_from_openfermion_op`, which is the new function I implemented.
 
 # Environment
 - Ubuntu 22.04LTS on WSL2
@@ -36,7 +36,7 @@ from openfermion import geometry_from_file, jordan_wigner
 from openfermionpyscf import generate_molecular_hamiltonian
 
 from qulacs.observable import (
-    create_observable_from_of_interaction_op,
+    create_observable_from_openfermion_op,
     create_observable_from_openfermion_text,
 )
 
@@ -61,7 +61,7 @@ time_before = finish - start
 
 # Measure time for the fucntion
 start = time()
-obs_after = create_observable_from_of_interaction_op(hamiltonian)
+obs_after = create_observable_from_openfermion_op(hamiltonian)
 finish = time()
 time_after = finish - start
 
@@ -91,5 +91,5 @@ observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltoni
 ```
 - [*2] "**time after (sec)**" is the time taken for
 ```python3
-observable = create_observable_from_of_interaction_op(hamiltonian)
+observable = create_observable_from_openfermion_op(hamiltonian)
 ```
