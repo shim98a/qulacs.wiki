@@ -17,7 +17,7 @@ from openfermion import jordan_wigner
 from openfermionpyscf import generate_molecular_hamiltonian
 from qulacs.observable import create_observable_from_openfermion_text
 
-basis = "sto-3g"  # basis set
+basis = "ccpvdz"  # basis set
 multiplicity = 1  # spin multiplicity
 geometry = [("H",(0,0,0)),("H", (0,0,0.45))]  # coordinates for atoms
 
@@ -37,7 +37,7 @@ from time import time
 from openfermionpyscf import generate_molecular_hamiltonian
 from qulacs.observable import create_observable_from_of_interaction_op
 
-basis = "sto-3g"  # basis set
+basis = "ccpvdz"  # basis set
 multiplicity = 1  # spin multiplicity
 geometry = [("H",(0,0,0)),("H", (0,0,0.45))]  # coordinates for atoms
 
@@ -52,12 +52,17 @@ print(finish - start)
 ```
 
 # Results
+For all benchmarks I set
+- `basis = "ccpvdz"`
+- `multiplicity = 1`
 
-| Molecule | basis | n_qubits | time (before) | time (after)
-| ----|---- | ----|---- | ----|
-| H2 | TD3 | TD1 | TD3 | TD3 |
-| H2O | TD4 | TD1 | TD3 | TD3 |
-| H2O | TD4 | TD1 | TD3 | TD3 |
+The results are shown below
+| Molecule | n_qubits | time (before) | time (after)
+| ----|---- | ----|---- |
+| H2 | 20 | TD1 | TD3 |
+| LiH | 38 | TD1 | TD3 |
+| H2O | 48 | TD1 | TD3 |
+| CH4 | 68 | TD1 | TD3 |
 
 - "**time (before)**" is the time measured with the script for the conventional approach. It's the time taken for
 ```python3
