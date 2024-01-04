@@ -70,11 +70,11 @@ The results are shown below
 | LiH | 38 | 9.0677 | 0.0784 |
 | H2O | 48 | 20.3504 | 0.1743 |
 | CH4 | 68 | 119.3481 | 1.5026 |
-- [*1] "**time before (sec)**" is the time measured with the script for the conventional approach. It's the time taken for
+- [*1] "**time before (sec)**" is the time taken for
 ```python3
 observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
 ```
-- [*2] "**time after (sec)**" is the time measured with the script for the new approach. It's the time taken for
+- [*2] "**time after (sec)**" is the time taken for
 ```python3
 observable = create_observable_from_of_interaction_op(hamiltonian)
 ```
