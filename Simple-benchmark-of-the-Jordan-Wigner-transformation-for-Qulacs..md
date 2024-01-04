@@ -80,7 +80,7 @@ In all benchmarks I set
 
 The results are shown below
 | Molecule | number of qubits | time before (sec) [*1] | time after (sec) [*2] | speedup = (time after)/(time before)
-| ----|---- | ----|---- |
+| ----|---- | ----|---- | ---- |
 | H2 | 20 | 0.5170 | 0.0020 | x258.5 |
 | LIH | 38 | 10.2667 | 0.0674 | x152.3 |
 | H2O | 48 | 22.8711 | 0.1510 | x151.5 |
