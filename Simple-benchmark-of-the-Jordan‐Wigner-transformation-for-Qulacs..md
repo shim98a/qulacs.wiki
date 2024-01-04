@@ -6,7 +6,7 @@ In this Wiki, I roughly compare the performance of the following two approaches 
   - making `Observable` (we use the existing function `create_observable_from_openfermion_text` for that).
 - Directly creating `Observable` by using `create_observable_from_of_interaction_op`, which is the new function I implemented.
 
-Below are the scripts I used for the rough benchmark of the two approaches.
+Below are the example scripts (for H2) I used for the rough benchmark of the two approaches.
 
 ### Conventional Approach
 ```python3
@@ -17,7 +17,7 @@ from qulacs.observable import create_observable_from_openfermion_text
 
 basis = "sto-3g"  # basis set
 multiplicity = 1  # spin multiplicity
-geometry = [("H",(0,0.4,0)),("H", (0,1.5,0.6))]  # coordinates for atoms
+geometry = [("H",(0,0,0)),("H", (0,0,0.45))]  # coordinates for atoms
 
 # `hamiltonian` is an instance of `InteractionOperator`
 hamiltonian = generate_molecular_hamiltonian(geometry, basis, multiplicity)
@@ -30,6 +30,21 @@ print(finish - start)
 ```
 ### Appoach using the new function
 ```python3
-a
+from time import time
+from openfermionpyscf import generate_molecular_hamiltonian
+from qulacs.observable import create_observable_from_of_interaction_op
+
+basis = "sto-3g"  # basis set
+multiplicity = 1  # spin multiplicity
+geometry = [("H",(0,0,0)),("H", (0,0,0.45))]  # coordinates for atoms
+
+# `hamiltonian` is an instance of `InteractionOperator`
+hamiltonian = generate_molecular_hamiltonian(geometry, basis, multiplicity)
+
+start = time()
+observable = create_observable_from_of_interaction_op(hamiltonian)
+finish = time()
+
+print(finish - start)
 ```
 
