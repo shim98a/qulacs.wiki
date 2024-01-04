@@ -64,17 +64,17 @@ In all benchmarks I set
 - `multiplicity = 1`
 
 The results are shown below
-| Molecule | n_qubits | time before (sec) | time after (sec)
+| Molecule | n_qubits | time before (sec) [*1] | time after (sec) [*2]
 | ----|---- | ----|---- |
 | H2 | 20 | 0.4865 | 0.0021 |
 | LiH | 38 | 9.0677 | 0.0784 |
 | H2O | 48 | 20.3504 | 0.1743 |
 | CH4 | 68 | 119.3481 | 1.5026 |
-- "**time before (sec)**" is the time measured with the script for the conventional approach. It's the time taken for
+- [*1] "**time before (sec)**" is the time measured with the script for the conventional approach. It's the time taken for
 ```python3
 observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
 ```
-- "**time after (sec)**" is the time measured with the script for the new approach. It's the time taken for
+- [*2] "**time after (sec)**" is the time measured with the script for the new approach. It's the time taken for
 ```python3
 observable = create_observable_from_of_interaction_op(hamiltonian)
 ```
