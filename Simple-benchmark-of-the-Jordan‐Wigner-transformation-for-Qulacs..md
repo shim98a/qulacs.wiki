@@ -10,5 +10,26 @@ Below are the scripts I used for the rough benchmark of the two approaches.
 
 ### Conventional Approach
 ```python3
+from time import time
+from openfermion import jordan_wigner
+from openfermionpyscf import generate_molecular_hamiltonian
+from qulacs.observable import create_observable_from_openfermion_text
 
+basis = "sto-3g"  # basis set
+multiplicity = 1  # spin multiplicity
+geometry = [("H",(0,0.4,0)),("H", (0,1.5,0.6))]  # coordinates for atoms
+
+# `hamiltonian` is an instance of `InteractionOperator`
+hamiltonian = generate_molecular_hamiltonian(geometry, basis, multiplicity)
+
+start = time()
+observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
+finish = time()
+
+print(finish - start)
 ```
+### Appoach using the new function
+```python3
+a
+```
+
