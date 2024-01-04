@@ -6,7 +6,7 @@ In this Wiki, I roughly compare the performance of the following two approaches 
   - making `Observable` (we use the existing function `create_observable_from_openfermion_text` for that).
 - Directly creating `Observable` by using `create_observable_from_of_interaction_op`, which is the new function I implemented.
 
-Below are the example codes for the two approaches.
+Below are the scripts I used for the rough benchmark of the two approaches.
 
 ### Conventional Approach
 ```python3
