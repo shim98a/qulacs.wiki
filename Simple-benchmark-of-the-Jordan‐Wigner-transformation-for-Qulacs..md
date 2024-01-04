@@ -6,6 +6,13 @@ In this Wiki, I roughly compare the performance of the following two approaches 
   - making `Observable` (we use the existing function `create_observable_from_openfermion_text` for that).
 - Directly creating `Observable` by using `create_observable_from_of_interaction_op`, which is the new function I implemented.
 
+# Environment
+- Ubuntu 22.04LTS on WSL2
+- Python 3.10.10 / OpenFermion 1.6.0 / openfermionpyscf 0.5
+  - (I developed the new function on the ) 
+- CPU: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (has 16 logical threads)
+- Memory: 32GB DDR4. However, I could only use 16GB since 
+
 # Benchmark scripts (examples)
 
 Below are the example scripts (for H2) I used for the rough benchmark of the two approaches.
