@@ -81,10 +81,10 @@ In all benchmarks I set
 The results are shown below
 | Molecule | number of qubits | time before (sec) [*1] | time after (sec) [*2]
 | ----|---- | ----|---- |
-| H2 | 20 | 0.4865 | 0.0021 |
-| LiH | 38 | 9.0677 | 0.0784 |
-| H2O | 48 | 20.3504 | 0.1743 |
-| CH4 | 68 | 119.3481 | 1.5026 |
+| H2 | 20 | 0.5170 | 0.0020 |
+| LIH | 38 | 10.2667 | 0.0674 |
+| H2O | 48 | 22.8711 | 0.1510 |
+| CH4 | 68 | 140.4355 | 1.5795 |
 - [*1] "**time before (sec)**" is the time taken for
 ```python3
 observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
