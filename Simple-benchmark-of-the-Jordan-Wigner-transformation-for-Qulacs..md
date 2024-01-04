@@ -75,16 +75,16 @@ print(
 
 # Results
 In all benchmarks I set
-- `basis = "ccpvdz"`
 - `multiplicity = 1`
 
 The results are shown below
-| Molecule | number of qubits | time before (sec) [*1] | time after (sec) [*2] | speedup = (time after)/(time before)
-| ----|---- | ----|---- | ---- |
-| H2 | 20 | 0.5170 | 0.0020 | x 258.5 |
-| LiH | 38 | 10.2667 | 0.0674 | x 152.3 |
-| H2O | 48 | 22.8711 | 0.1510 | x 151.5 |
-| CH4 | 68 | 140.4355 | 1.5795 | x 88.9 |
+| Molecule | basis |number of qubits | time before (sec) [*1] | time after (sec) [*2] | speedup = (time after)/(time before)
+| ----|----|---- | ----|---- | ---- |
+| H2 | ccpvdz |20 | 0.5170 | 0.0020 | x 258.5 |
+| LiH | ccpvdz | 38 | 10.2667 | 0.0674 | x 152.3 |
+| H2O | ccpvdz |48 | 22.8711 | 0.1510 | x 151.5 |
+| H2 | ccpvtz | 56 | 39.8235 | 0.2495 | x 159.6 |
+| CH4 | ccpvdz |68 | 140.4355 | 1.5795 | x 88.9 |
 - [*1] "**time before (sec)**" is the time taken for
 ```python3
 observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
