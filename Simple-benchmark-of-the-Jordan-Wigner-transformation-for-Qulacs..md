@@ -86,6 +86,14 @@ The results are shown below
 | H2 | ccpvtz | 56 | 39.8235 | 0.2495 | x 159.6 |
 | Glycine | sto-3g | 60 | 145.7167 | 1.9871 | x 73.3 |
 | CH4 | ccpvdz |68 | 140.4355 | 1.5795 | x 88.9 |
+
+for `GeneralQuantumOperator`
+| Molecule | basis |number of qubits | time before (sec) [*1] | time after (sec) [*2] | speedup = (time after)/(time before)
+| ----|----|---- | ----|---- | ---- |
+| H2 | ccpvdz | 20 | 0.5052 | 0.0019 | 259.7 |
+| LIH | ccpvdz | 38 | 9.9524 | 0.0783 | 127.1 |
+| H2O | ccpvdz | 48 | 22.6313 | 0.1630 | 138.8 |
+| CH4 | ccpvdz | 68 | 131.6751 | 1.4648 | 89.9 |
 - [*1] "**time before (sec)**" is the time taken for
 ```python3
 observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
