@@ -84,6 +84,7 @@ The results are shown below
 | LiH | ccpvdz | 38 | 10.2667 | 0.0674 | x 152.3 |
 | H2O | ccpvdz |48 | 22.8711 | 0.1510 | x 151.5 |
 | H2 | ccpvtz | 56 | 39.8235 | 0.2495 | x 159.6 |
+| Glycine | sto-3g | 60 | 145.7167 | 1.9871 | x 73.3 |
 | CH4 | ccpvdz |68 | 140.4355 | 1.5795 | x 88.9 |
 - [*1] "**time before (sec)**" is the time taken for
 ```python3
