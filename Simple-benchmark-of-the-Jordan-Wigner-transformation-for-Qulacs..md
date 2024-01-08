@@ -3,7 +3,7 @@ In the [jordan-wigner branch](https://github.com/shim98a/qulacs/tree/jordan-wign
 In this Wiki, I roughly compare the performance of the following two approaches to create `Observable` from an `InteractionOperator`:
 - (conventional approach) Creating `Observable` by
   - first making `openfermion.QubitOperator` (we use `openfermion.jordan_wigner` for that) and then
-  - making `Observable` (we use the existing function `create_observable_from_openfermion_text` for that).
+  - making `Observable` (we use the existing function `convert_openfermion_op` for that).
 - Directly creating `Observable` by using `create_observable_from_openfermion_op`, which is the new function I implemented.
 
 # Environment
@@ -17,7 +17,7 @@ In this Wiki, I roughly compare the performance of the following two approaches 
 
 Below are the scripts that I used for the rough benchmark of the two approaches. I ran `run.sh` to get the benchmark results.
 
-For the benchmarks I used H2, LiH, H2O and CH4.
+For the benchmarks I used H2, LiH, H2O, CH4 and CO2.
 - `run.sh`
 ```sh
 #!/bin/bash
@@ -26,6 +26,7 @@ python bench.py h2
 python bench.py lih
 python bench.py h2o
 python bench.py ch4
+python bench.py co2
 ```
 - `bench.py`
 ```python3
@@ -37,8 +38,8 @@ from openfermionpyscf import generate_molecular_hamiltonian
 
 from qulacs.observable import (
     create_observable_from_openfermion_op,
-    create_observable_from_openfermion_text,
 )
+from qulacs.utils import convert_openfermion_op
 
 parser = ArgumentParser()
 parser.add_argument("molecular_name", type=str)
@@ -53,13 +54,15 @@ geometry = geometry_from_file(molecular_name + ".xyz")
 # `hamiltonian` is an instance of `InteractionOperator`
 hamiltonian = generate_molecular_hamiltonian(geometry, basis, multiplicity)
 
-# Measure time for the conventional approach
+n_qubits = hamiltonian.n_qubits
+
+# Measure duration for taken for the conventional approach
 start = time()
-obs_before = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
+obs_before = convert_openfermion_op(jordan_wigner(hamiltonian), n_qubits)
 finish = time()
 time_before = finish - start
 
-# Measure time for the fucntion
+# Measure duration taken for the new function
 start = time()
 obs_after = create_observable_from_openfermion_op(hamiltonian)
 finish = time()
@@ -67,38 +70,36 @@ time_after = finish - start
 
 
 print(
-    "| {} | {:d} | {:.4f} | {:.4f} |".format(
-        molecular_name.upper(), hamiltonian.n_qubits, time_before, time_after
+    "| {} | {} | {:d} | {:.4f} | {:.4f} | {:.1f} |".format(
+        molecular_name.upper(),
+        basis,
+        hamiltonian.n_qubits,
+        time_before,
+        time_after,
+        time_before / time_after,
     )
 )
 ```
 
 # Results
-In all benchmarks I set
-- `multiplicity = 1`
 
 The results are shown below
-| Molecule | basis |number of qubits | time before (sec) [*1] | time after (sec) [*2] | speedup = (time after)/(time before)
-| ----|----|---- | ----|---- | ---- |
-| H2 | ccpvdz |20 | 0.5170 | 0.0020 | x 258.5 |
-| LiH | ccpvdz | 38 | 10.2667 | 0.0674 | x 152.3 |
-| H2O | ccpvdz |48 | 22.8711 | 0.1510 | x 151.5 |
-| H2 | ccpvtz | 56 | 39.8235 | 0.2495 | x 159.6 |
-| Glycine | sto-3g | 60 | 145.7167 | 1.9871 | x 73.3 |
-| CH4 | ccpvdz |68 | 140.4355 | 1.5795 | x 88.9 |
+| Molecule | number of qubits | time before (sec) [*1] | time after (sec) [*2] |
+| ----|---- | ----|---- | 
+| H2 | 20 | 0.5088 | 0.0022 | 
+| LiH | 38 | 9.6098 | 0.0991 | 
+| H2O | 48 | 21.1508 | 0.2058 |
+| CH4 | 68 | 129.9373 | 1.6031 |
+| CO2 | 84 | 224.3241 | 2.2575 |
 
-for `GeneralQuantumOperator`
-| Molecule | basis |number of qubits | time before (sec) [*1] | time after (sec) [*2] | speedup = (time after)/(time before)
-| ----|----|---- | ----|---- | ---- |
-| H2 | ccpvdz | 20 | 0.5052 | 0.0019 | 259.7 |
-| LIH | ccpvdz | 38 | 9.9524 | 0.0783 | 127.1 |
-| H2O | ccpvdz | 48 | 22.6313 | 0.1630 | 138.8 |
-| CH4 | ccpvdz | 68 | 131.6751 | 1.4648 | 89.9 |
-- [*1] "**time before (sec)**" is the time taken for
+---
+[*1] It is the duration taken for running
+
 ```python3
-observable = create_observable_from_openfermion_text(str(jordan_wigner(hamiltonian)))
+obs_before = convert_openfermion_op(jordan_wigner(hamiltonian), n_qubits)
 ```
-- [*2] "**time after (sec)**" is the time taken for
+
+[*2] It is the duration taken for running
 ```python3
 observable = create_observable_from_openfermion_op(hamiltonian)
 ```
